@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event-Driven Hangman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1 class="logo-text">EVENT-DRIVEN <span class="highlight">HANGMAN</span></h1>
+            <div class="connection-status">
+                <div id="p1-status" class="status-indicator offline">
+                    <span class="dot"></span> Player 1 (Chooser)
+                </div>
+                <div id="p2-status" class="status-indicator offline">
+                    <span class="dot"></span> Player 2 (Guesser)
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Card Interface -->
+        <main class="main-card">
+            <!-- Role Info Banner -->
+            <div id="role-banner" class="role-banner">
+                Initializing connection...
+            </div>
+
+            <!-- Game Board Grid -->
+            <div class="game-grid">
+                <!-- SVG Hangman Visual -->
+                <div class="hangman-visual">
+                    <svg viewBox="0 0 200 250" class="hangman-svg">
+                        <!-- Gallows Structure (Always visible) -->
+                        <line x1="20" y1="240" x2="180" y2="240" class="gallows-base" />
+                        <line x1="60" y1="240" x2="60" y2="20" class="gallows-post" />
+                        <line x1="60" y1="20" x2="140" y2="20" class="gallows-beam" />
+                        <line x1="140" y1="20" x2="140" y2="60" class="gallows-rope" />
+
+                        <!-- Progressive Hangman Body Parts -->
+                        <!-- Stage 1: Head -->
+                        <circle cx="140" cy="80" r="18" id="part-head" class="body-part hidden" />
+                        <!-- Stage 2: Torso -->
+                        <line x1="140" y1="98" x2="140" y2="158" id="part-torso" class="body-part hidden" />
+                        <!-- Stage 3: Left Arm -->
+                        <line x1="140" y1="115" x2="110" y2="135" id="part-left-arm" class="body-part hidden" />
+                        <!-- Stage 4: Right Arm -->
+                        <line x1="140" y1="115" x2="170" y2="135" id="part-right-arm" class="body-part hidden" />
+                        <!-- Stage 5: Left Leg -->
+                        <line x1="140" y1="158" x2="110" y2="198" id="part-left-leg" class="body-part hidden" />
+                        <!-- Stage 6: Right Leg -->
+                        <line x1="140" y1="158" x2="170" y2="198" id="part-right-leg" class="body-part hidden" />
+                    </svg>
+                    <div class="mistake-counter">
+                        Mistakes: <span id="mistake-count" class="highlight">0</span>/6
+                    </div>
+                </div>
+
+                <!-- Right Side Interactive Panel -->
+                <div class="game-panel">
+                    <!-- Word Display -->
+                    <div class="word-section">
+                        <div id="word-display" class="word-display">
+                            <!-- Letters/underscores inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Screens -->
+                    <!-- Screen A: Waiting for Player 1 / Set Word -->
+                    <div id="screen-choose-word" class="panel-screen hidden">
+                        <h3>Choose the Secret Word</h3>
+                        <p class="description">Only letters (A-Z) allowed. Player 2 will try to guess this word.</p>
+                        <div class="input-group">
+                            <input type="password" id="secret-word-input" placeholder="Type secret word..." autocomplete="off">
+                            <button id="submit-word-btn" class="btn primary-btn">Set Word</button>
+                        </div>
+                    </div>
+
+                    <!-- Screen B: Guessing Screen (Active Gameplay) -->
+                    <div id="screen-guessing" class="panel-screen hidden">
+                        <div class="turn-prompt" id="turn-prompt">
+                            Wait for your turn...
+                        </div>
+                        <!-- Keyboard GUI -->
+                        <div class="keyboard" id="keyboard">
+                            <!-- Virtual keys generated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Screen C: Waiting states -->
+                    <div id="screen-waiting" class="panel-screen">
+                        <div class="loader-container">
+                            <div class="loader"></div>
+                            <p id="waiting-message">Waiting for players to connect...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game Over Modal Overlay -->
+        <div id="game-over-overlay" class="overlay hidden">
+            <div class="modal-card">
+                <h2 id="game-result-title">Victory!</h2>
+                <p id="game-result-message">Player 2 guessed the word.</p>
+                <div id="revealed-word-box" class="revealed-word-box">
+                    The word was: <span id="revealed-word" class="word-highlight">CODE</span>
+                </div>
+                <button id="restart-btn" class="btn secondary-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>

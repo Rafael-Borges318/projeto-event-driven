@@ -1,0 +1,523 @@
+/* ==========================================================================
+   CSS Design Tokens & Core Theme
+   ========================================================================== */
+:root {
+    --bg-gradient: radial-gradient(circle at center, #1e1e2f 0%, #0d0d15 100%);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(16px);
+    
+    /* Neon Palette */
+    --clr-cyan: #00f2fe;
+    --clr-purple: #ba49ff;
+    --clr-green: #2ed573;
+    --clr-red: #ff4757;
+    --clr-yellow: #ffa502;
+    --clr-text-main: #f5f6fa;
+    --clr-text-muted: #a4b0be;
+
+    /* Shadows */
+    --shadow-neon-cyan: 0 0 15px rgba(0, 242, 254, 0.4);
+    --shadow-neon-purple: 0 0 15px rgba(186, 73, 255, 0.4);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* ==========================================================================
+   Base Styles & Reset
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--clr-text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ==========================================================================
+   Header & Status Bar
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 16px;
+    box-shadow: var(--shadow-glass);
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--clr-cyan) 0%, var(--clr-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.highlight {
+    color: var(--clr-cyan);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.connection-status {
+    display: flex;
+    gap: 16px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.status-indicator .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--clr-text-muted);
+}
+
+.status-indicator.online {
+    border-color: rgba(46, 213, 115, 0.2);
+    color: var(--clr-green);
+}
+.status-indicator.online .dot {
+    background-color: var(--clr-green);
+    box-shadow: 0 0 8px var(--clr-green);
+    animation: pulse 1.5s infinite;
+}
+
+.status-indicator.offline {
+    border-color: rgba(255, 71, 87, 0.2);
+    color: var(--clr-red);
+}
+.status-indicator.offline .dot {
+    background-color: var(--clr-red);
+    box-shadow: 0 0 8px var(--clr-red);
+}
+
+/* ==========================================================================
+   Main Gameplay Card
+   ========================================================================== */
+.main-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 24px;
+    box-shadow: var(--shadow-glass);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.role-banner {
+    background: linear-gradient(90deg, rgba(0, 242, 254, 0.1) 0%, rgba(186, 73, 255, 0.1) 100%);
+    border: 1px solid rgba(186, 73, 255, 0.2);
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 32px;
+}
+
+@media (max-width: 768px) {
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   SVG Hangman Area
+   ========================================================================== */
+.hangman-visual {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.hangman-svg {
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+}
+
+/* SVG Line & Shapes styling */
+.hangman-svg line, .hangman-svg circle {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gallows-base, .gallows-post, .gallows-beam {
+    stroke: var(--clr-text-main);
+    stroke-width: 6px;
+}
+
+.gallows-rope {
+    stroke: var(--clr-red);
+    stroke-width: 4px;
+}
+
+.body-part {
+    stroke: var(--clr-cyan);
+    stroke-width: 4px;
+    fill: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+circle.body-part {
+    fill: none;
+}
+
+.body-part.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    transform-origin: 140px 80px;
+}
+
+.body-part.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mistake-counter {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Interactive Panel & Screens
+   ========================================================================== */
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.word-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.word-display {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 8px;
+    text-align: center;
+    font-family: monospace;
+    color: var(--clr-text-main);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.panel-screen {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.panel-screen.hidden {
+    display: none;
+}
+
+.panel-screen h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--clr-cyan);
+}
+
+.description {
+    font-size: 0.9rem;
+    color: var(--clr-text-muted);
+    margin-bottom: 16px;
+}
+
+/* Inputs & Buttons */
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+input[type="password"] {
+    flex-grow: 1;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--clr-text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--clr-cyan);
+    box-shadow: var(--shadow-neon-cyan);
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--clr-cyan) 0%, var(--clr-purple) 100%);
+    color: #000;
+    font-weight: 800;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--clr-text-main);
+    border: 1px solid var(--card-border);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Virtual Keyboard (Player 2 Guessing Panel)
+   ========================================================================== */
+.turn-prompt {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+    .keyboard {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.key {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: var(--clr-text-main);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    height: 42px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.key:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--clr-cyan);
+}
+
+.key:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.key.correct {
+    background-color: rgba(46, 213, 115, 0.2) !important;
+    border-color: var(--clr-green) !important;
+    color: var(--clr-green);
+    box-shadow: 0 0 10px rgba(46, 213, 115, 0.2);
+    opacity: 1 !important;
+}
+
+.key.wrong {
+    background-color: rgba(255, 71, 87, 0.2) !important;
+    border-color: var(--clr-red) !important;
+    color: var(--clr-red);
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+    opacity: 1 !important;
+}
+
+/* ==========================================================================
+   Loader UI
+   ========================================================================== */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(255, 255, 255, 0.05);
+    border-bottom-color: var(--clr-cyan);
+    border-radius: 50%;
+    animation: rotation 1s linear infinite;
+}
+
+/* ==========================================================================
+   Overlay Modal (Game Over)
+   ========================================================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(13, 13, 21, 0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: rgba(30, 30, 47, 0.95);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-neon-purple);
+    border-radius: 24px;
+    padding: 40px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    transform: translateY(30px) scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay.visible .modal-card {
+    transform: translateY(0) scale(1);
+}
+
+.modal-card h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--clr-cyan) 0%, var(--clr-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-card p {
+    color: var(--clr-text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.revealed-word-box {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.word-highlight {
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--clr-yellow);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
